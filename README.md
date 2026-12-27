@@ -76,6 +76,31 @@ I chose TanStack Query because it provides modern, reliable caching behavior and
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    API[dummyjson.com products] --> Q[TanStack Query<br/>5 minute cache, 2 retries]
+    Q --> H[useCloudData<br/>maps products to providers]
+    H --> S[MultiCloudSection<br/>holds the selected provider]
+    S --> B[Summary bar]
+    S --> N[Provider nodes]
+    S --> L[Connection lines, SVG]
+    S --> C[Cost panel]
+    T[ThemeProvider and design tokens] -.-> S
+```
+
+The cost figures are **illustrative**: there is no cloud billing API. Product categories from a public demo API are assigned to the four providers, and price and stock are turned into monthly costs.
+
+### Run it
+
+```bash
+npm install
+npm run dev
+```
+
+The app lives in `atomity-challenge/`; the root scripts forward to it.
+
 ## Feature Interpretation
 
 The source material suggested a polished product moment rather than a strict layout to copy. I interpreted that as a **central intelligence layer** surrounded by provider nodes, with cost visibility as the main product story.
